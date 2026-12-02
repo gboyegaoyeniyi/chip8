@@ -53,11 +53,22 @@ fn main() -> io::Result<()> {
     )
     .unwrap_or_else(|e| panic!("{}", e));
 
-    for _ in 0..25 {
-        chip8.cycle();
-    }
+    window.set_target_fps(60);
+
+    let cycle_per_frame = 10;
     
     while window.is_open() && !window.is_key_down(Key::Escape) {
+        // Hanlding key presses, and update keypad
+        for (i, &key) in KEYMAP.iter().enumerate() {
+            chip8.keypad[i] = window.is_key_down(key);
+        }
+
+        for _ in 0..cycle_per_frame {
+            chip8.cycle();
+        }
+
+        chip8.tick_timers();
+        
         for (i, &pixel) in chip8.display.iter().enumerate() {
             buffer[i] = if pixel {0x00FF_FFFF} else {0x0000_0000}
         }
