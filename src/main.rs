@@ -12,16 +12,16 @@ fn main() -> io::Result<()> {
     // Minifb Window for Chip8
     const CHIP8_WIDTH: usize = 64;
     const CHIP8_HEIGHT: usize = 32;
+    
     const WINDOW_SCALE: usize = 10;
 
-    
     const WINDOW_WIDTH: usize = CHIP8_WIDTH * WINDOW_SCALE;
     const WINDOW_HEIGHT: usize = CHIP8_HEIGHT * WINDOW_SCALE;
 
     let mut buffer: Vec<u32> = vec![0; CHIP8_WIDTH * CHIP8_HEIGHT];
 
     let mut window = Window::new(
-        "Chip8 Test - ESC to escape",
+        "Chip8 WINDOW - ESC to escape",
         WINDOW_WIDTH,
         WINDOW_HEIGHT,
         WindowOptions::default(),
@@ -38,15 +38,6 @@ fn main() -> io::Result<()> {
         }
         window.update_with_buffer(&buffer, CHIP8_WIDTH, CHIP8_HEIGHT).unwrap();
     }
-
-
-    // for y in 0..32 {
-    //     for x in 0..64 {
-    //         let pixel = chip8.display[y * 64 + x];
-    //         print!("{}", if pixel { "##" } else { "  " });
-    //     }
-    //     println!();
-    // }
 
     Ok(())
 }
