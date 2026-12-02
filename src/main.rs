@@ -1,13 +1,21 @@
-use std::io;
+use std::{env, io};
 
 use minifb::{Key, Window, WindowOptions};
 
 mod chip8;
 
 fn main() -> io::Result<()> {
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() < 2 {
+        eprintln!("Usage: {} <rom_path>", args[0]);
+        std::process::exit(1);
+    }
+
+    let rom_path = &args[1];
+    
     let mut chip8 = chip8::Chip8::new();
-    let rom = "../chip8/ibm_logo.ch8";
-    chip8.load_rom(rom).expect("Failed to read rom file");
+    chip8.load_rom(rom_path).expect("Failed to read rom file");
 
     // Minifb Window for Chip8
     const CHIP8_WIDTH: usize = 64;
